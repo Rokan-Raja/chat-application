@@ -5,7 +5,7 @@ import { UserDto } from './user.dto';
 import { AuthService } from 'src/auth/auth.service';
 import { UserSchema } from 'src/schemas/validation.schema';
 
-@Controller('user')
+@Controller('api/user')
 export class UserController {
     constructor(private userCtrl: UserService, private authCtrl: AuthService) {}
     @Get()

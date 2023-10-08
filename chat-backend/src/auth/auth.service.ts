@@ -1,4 +1,4 @@
-import { Injectable, ForbiddenException, NotFoundException, Logger } from '@nestjs/common';
+import { Injectable, ForbiddenException, NotFoundException } from '@nestjs/common';
 import { UserService } from '../user/user.service'
 import { JwtService } from '@nestjs/jwt';
 import { Request } from 'express';

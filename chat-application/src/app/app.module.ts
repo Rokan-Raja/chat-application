@@ -1,20 +1,25 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { LoginPipe } from './pages/login.pipe';
-import { LoginComponent } from './pages/login/login.component';
+import { LoginModule } from './pages/login/login.module';
+import { HomeModule } from './pages/home/home.module';
+import { MessageModule } from './pages/message/message.module';
+import { HttpClientModule } from '@angular/common/http';
+import { DateformatPipe } from './pipes/dateformat/dateformat.pipe';
 
 @NgModule({
   declarations: [
     AppComponent,
-    LoginPipe,
-    LoginComponent
+    DateformatPipe,
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    LoginModule,
+    HomeModule,
+    MessageModule,
+    HttpClientModule
   ],
   providers: [],
   bootstrap: [AppComponent]

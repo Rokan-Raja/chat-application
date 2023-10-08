@@ -27,7 +27,8 @@ export class UserService {
             throw new UnauthorizedException;
         }
         if(token){
-            return await this.UserModel.findOne({token: token}).exec();
+            const data = await this.UserModel.findOne({token: token}).exec();
+            return data;
         }
         return await this.UserModel.findOne({phone: phone}).exec();
     }

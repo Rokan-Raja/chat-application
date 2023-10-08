@@ -6,10 +6,16 @@ import { ConfigModule } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AuthModule } from './auth/auth.module';
 import { AuthService } from './auth/auth.service';
-import { WebsocketModule } from './websocket/websocket.module';
+import { WebsocketModule } from './websocket/websocket.module'
 
 @Module({
-  imports: [UserModule, ConfigModule.forRoot(), MongooseModule.forRoot(process.env.DB_CONNECTION_STRING), AuthModule, WebsocketModule],
+  imports: [
+    UserModule, 
+    ConfigModule.forRoot(), 
+    MongooseModule.forRoot(process.env.DB_CONNECTION_STRING), 
+    AuthModule,
+    WebsocketModule
+  ],
   controllers: [AppController],
   providers: [AppService, AuthService],
 })

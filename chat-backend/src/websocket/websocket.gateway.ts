@@ -3,13 +3,13 @@ import { SubscribeMessage, WebSocketGateway, WebSocketServer, OnGatewayConnectio
 import { Server, Socket } from 'socket.io';
 import { UserService } from 'src/user/user.service';
 
-@WebSocketGateway()
+@WebSocketGateway({ cors: true })
 @Injectable()
 export class WebsocketGateway implements OnGatewayConnection, OnGatewayDisconnect {
   
   @WebSocketServer() server: Server;
 
-  constructor(private userCtrl: UserService) {}
+  constructor(private userCtrl: UserService) { }
 
   handleConnection(client: Socket) {
     Logger.log(`Client connected with ID: ${client.id}`);
