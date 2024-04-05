@@ -1,17 +1,26 @@
-import { Controller, Get, Post,Body, Request, UseGuards, BadRequestException, Put } from '@nestjs/common';
+import { Controller, Get, Post,Body, Request, BadRequestException, UseGuards, Query, Search} from '@nestjs/common';
 import { UserService } from './user.service';
 import { User } from './user.interface';
 import { UserDto } from './user.dto';
 import { AuthService } from 'src/auth/auth.service';
 import { UserSchema } from 'src/schemas/validation.schema';
+import { AuthGuard } from 'src/auth/auth.guard';
 
 @Controller('api/user')
 export class UserController {
     constructor(private userCtrl: UserService, private authCtrl: AuthService) {}
+
+    @UseGuards(AuthGuard)
     @Get()
     async getUser(@Request() req): Promise<User>{
         let token = this.authCtrl.extractTokenFromHeader(req);
         return await this.userCtrl.getUser(token);
+    }
+
+    @UseGuards(AuthGuard)
+    @Get('filter')
+    async filterUser(@Request() req, @Query('phone') search:string): Promise<User[]>{
+        return await this.userCtrl.getFilter(search);
     }
 
     @Post()

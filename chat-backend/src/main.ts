@@ -8,6 +8,6 @@ async function bootstrap() {
     origin: '*'
   })
   app.useWebSocketAdapter(new IoAdapter(app));
-  await app.listen(process.env.PORT);
+  await app.listen(process.env.PORT, "192.168.1.6");
 }
 bootstrap();

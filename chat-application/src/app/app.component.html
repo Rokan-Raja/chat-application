@@ -1,5 +1,2 @@
-<div>
-    <a routerLink="/login">login</a>
-    <a routerLink="/home">home</a>
-</div>
+<app-header *ngIf="shouldDisplayMenu"></app-header>  
 <router-outlet></router-outlet>

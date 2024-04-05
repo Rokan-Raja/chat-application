@@ -59,7 +59,6 @@ export class AuthService {
     const cipher = crypto.createCipheriv(method, key, iv);
     let encrypted:any = cipher.update(Secrect_Data, 'utf-8', 'hex');
     encrypted += cipher.final('hex');
-    this.decryptSecretKey(encrypted);
     return encrypted;
   }
 

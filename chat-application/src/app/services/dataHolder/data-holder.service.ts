@@ -9,6 +9,7 @@ export class DataHolderService {
     "login": 'auth/login',
     "user": 'api/user',
     "register": 'api/user',
+    "filterUser": 'api/user/filter',
   }
 
 }

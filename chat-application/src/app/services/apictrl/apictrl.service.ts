@@ -10,7 +10,7 @@ export class ApictrlService {
     private http: HttpClient,
   ) { }
 
-  base_url:string = 'http://localhost:3001/';
+  base_url:string = 'http://192.168.1.6:3001/';
 
 
   postMethod(endpoint:string, data:any): Observable<any>{

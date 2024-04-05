@@ -1,3 +1,14 @@
-<ul>
-    <li>Hi</li>
-</ul>
+<div>
+    <div class="container" customSearchEnabled>
+    <select2
+        [data]="data"
+        (search)="search($event)"
+        (update)="chat($event)"
+        resettable
+        placeholder = "Search Phone number ..."
+        customSearchEnabled
+        id="selec2-1"
+    >
+    </select2>
+    </div>
+</div>

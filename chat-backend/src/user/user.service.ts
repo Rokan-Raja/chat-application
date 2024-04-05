@@ -33,6 +33,29 @@ export class UserService {
         return await this.UserModel.findOne({phone: phone}).exec();
     }
 
+    async getFilter(search:string): Promise<User[]> {
+        let users = [];
+        let data = await this.UserModel.find().limit(10).exec();
+        if(search) {
+            data = await this.UserModel.find({phone: { $regex: `${search}` }}).limit(10).exec();   
+        }
+        if(data.length){
+            data.forEach((value:any)=>{
+                let user = {
+                    value: value?._id,
+                    label: `${value?.name} - ${value?.phone}`,
+                    name: value?.name,
+                    key: value?.key,
+                    socket_id: value?.connection_id,
+                    status: value?.status
+                }
+                users.push(user);
+            })
+            return users;
+        }
+        return [];
+    }
+
     async UpdateToken(token, phone): Promise<any> {
        return await this.UserModel.updateOne({phone: phone}, {token: token}).exec();
     }

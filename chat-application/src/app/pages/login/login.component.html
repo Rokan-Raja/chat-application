@@ -1,2 +1,32 @@
-<p>login works!</p>
-<button (click)="Login()" >Click</button>
+<div class="container mt-5">
+    <div class="row">
+      <div class="col-md-6 offset-md-3">
+        <h2 class="text-center">Login</h2>
+        <form [formGroup]="loginForm">
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="text" maxlength="10" id="username" formControlName="phone" class="form-control">
+            <p *ngIf="!loginForm.controls.phone.valid && loginForm.controls.phone.touched" class="text-danger mt-1">Phone Number Invaild</p>
+          </div>
+          <div class="form-group mb-2">
+            <label for="password">Password</label>
+            <div class="input-group">
+                <input [type]="!password ? 'password' : 'text'" id="password" formControlName="password" class="form-control">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" (click)="password = !password"><i [class]="!password ? 'bi bi-eye' : 'bi bi-eye-slash'"></i></span>
+                </div>
+            </div>
+            <p *ngIf="!loginForm.controls.password.valid && loginForm.controls.password.touched" class="mt-1 text-danger">Password Invaild</p>
+          </div>
+          <p *ngIf="errMessage" class="text-danger mt-1">{{ errMessage }}</p>
+          <div class="text-center">
+            <button class="btn btn-primary me-2" [disabled]="!loginForm.valid" (click)="Login()" >Login</button>
+            <button class="btn btn-primary" routerLink="/register">Register</button>
+          </div>
+        </form>
+      </div>
+    </div>
+</div>
+  
+  
+  

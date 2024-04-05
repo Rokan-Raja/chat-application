@@ -7,6 +7,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { AuthModule } from './auth/auth.module';
 import { AuthService } from './auth/auth.service';
 import { WebsocketModule } from './websocket/websocket.module'
+import { MessageModule } from './message/message/message.module';
 
 @Module({
   imports: [
@@ -14,7 +15,8 @@ import { WebsocketModule } from './websocket/websocket.module'
     ConfigModule.forRoot(), 
     MongooseModule.forRoot(process.env.DB_CONNECTION_STRING), 
     AuthModule,
-    WebsocketModule
+    WebsocketModule,
+    MessageModule
   ],
   controllers: [AppController],
   providers: [AppService, AuthService],

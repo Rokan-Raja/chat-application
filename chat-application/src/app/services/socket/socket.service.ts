@@ -1,22 +1,40 @@
 import { Injectable } from '@angular/core';
-import { io } from 'socket.io-client';
+import { Socket } from 'ngx-socket-io';
+import { EventService } from '../event/event.service';
+
 @Injectable({
   providedIn: 'root'
 })
 export class SocketService {
-  constructor() {
-    this.connectSocket();
-  }
-  socket:any;
+  constructor(
+    private socket: Socket,
+    private event: EventService,
+  ) {}
 
-  connectSocket() {
-    this.socket = io('http://localhost:3001');
-  }
-
-  sendMessage(id: string) {
-    this.socket.emit('message', id);
+  sendMessage(msg: string) {
+    this.socket.emit('message', msg);
   }
   getMessage() {
-    
+    return this.socket.fromEvent('message');
+  }
+
+  listenToEvent(eventName: string) {
+    return this.socket.fromEvent(eventName);
+  }
+
+  logout() {
+    this.socket.emit('logout');
+  }
+  login(msg: string) {
+    this.socket.emit('login', msg);
+  }
+
+  typing(isTyping: boolean, connection_id: string, user_id: string){
+    let data ={
+      socket_id: connection_id,
+      user_id: user_id,
+      status: isTyping
+    }
+    this.socket.emit('typing', data);
   }
 }

@@ -1,0 +1,45 @@
+<div class="container mt-5">
+    <div class="row">
+      <div class="col-md-6 offset-md-3">
+        <h2 class="text-center">Register</h2>
+        <form [formGroup]="registerForm">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" formControlName="name" id="username" class="form-control">
+            <p *ngIf="!registerForm.controls.name.valid && registerForm.controls.name.touched" class="text-danger mt-1">Name Invalid</p>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="text" maxlength="10" formControlName="phone" id="phone" class="form-control">
+            <p *ngIf="!registerForm.controls.phone.valid && registerForm.controls.phone.touched" class="text-danger mt-1">Phone Number is Invalid</p>
+          </div>
+          <div class="form-group mb-2">
+            <label for="password">Password</label>
+            <div class="input-group">
+                <input [type]="!password ? 'password' : 'text'" id="password" formControlName="password" class="form-control">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" (click)="password = !password"><i [class]="!password ? 'bi bi-eye' : 'bi bi-eye-slash'"></i></span>
+                </div>
+            </div>
+            <p *ngIf="!registerForm.controls.password.valid && registerForm.controls.password.touched" class="text-danger mt-1">Password Invalid</p>
+          </div>
+          <div class="form-group mb-2">
+            <label for="Confirm Password">Confirm Password</label>
+            <div class="input-group">
+                <input [type]="!confirmPassword ? 'password' : 'text'" formControlName="confirmPassword" id="confirm-password" class="form-control">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" (click)="confirmPassword = !confirmPassword"><i [class]="!confirmPassword ? 'bi bi-eye' : 'bi bi-eye-slash'"></i></span>
+                </div>
+            </div>
+            <p *ngIf="!registerForm.controls.confirmPassword.valid && registerForm.controls.confirmPassword.touched" class="text-danger mt-1">Confirm Password Invalid</p>
+          </div>
+          <p *ngIf="(registerForm.controls.confirmPassword.valid && registerForm.controls.password.valid) && (registerForm.controls.confirmPassword.value !== registerForm.controls.password.value)" class="text-danger">Password is Mismatched</p>
+          <p *ngIf="errMessage" class="text-danger mt-1">{{ errMessage }}</p>
+          <div class="text-center">
+            <button class="btn btn-primary" (click)="registerUser()" [disabled]="!registerForm.valid || (registerForm.controls.confirmPassword.value !== registerForm.controls.password.value)" >Register</button>
+          </div>
+        </form>
+      </div>
+    </div>
+</div>
+  

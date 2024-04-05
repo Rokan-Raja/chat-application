@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { DataHolderService } from 'src/app/services/dataHolder/data-holder.service';
 import { ApictrlService } from 'src/app/services/apictrl/apictrl.service';
-import { SocketService } from 'src/app/services/socket/socket.service';
+import { FormControlService } from 'src/app/services/formCtrl/form-control.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -9,32 +10,38 @@ import { SocketService } from 'src/app/services/socket/socket.service';
   styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
+  loginForm:any;
+  errMessage:string = '';
+  password: boolean = false;
+
   constructor(
     private apiCtrl: ApictrlService,
     private dataHolder: DataHolderService,
-    private socketCtrl: SocketService
-  ) {}
+    private formCtrl: FormControlService,
+    private router: Router
+  ) {
+    this.loginForm = this.formCtrl.loginForm();
+    localStorage.clear();
+  }
 
   Login() {
     let endpoint = this.dataHolder.endpoints.login;
-    let data = {
-      phone: "7550346317",
-      password: "Rokan@12"
+    if(this.loginForm.valid){
+      let data = this.loginForm.value;
+      this.apiCtrl.postMethod(endpoint, data).subscribe({
+        next: (success: any) => {
+          localStorage.setItem('x-auth-sb', JSON.stringify(success?.access_token)!);
+          this.router.navigate(['/home']);
+        }, error: (err) => {
+          if(err?.error?.statusCode == '404'){
+            this.errMessage = 'User Invaild!';
+          }
+          if(err?.error?.statusCode == '403'){
+            this.errMessage = 'Invaild Credentials!';
+          }
+          console.log(err);
+        }
+      }) 
     }
-    this.apiCtrl.postMethod(endpoint, data).subscribe((success:any)=>{
-      localStorage.setItem('x-auth-sb',JSON.stringify(success?.access_token)!);
-      this.getUserData();
-    },(err)=>{
-      console.log(err);
-    }) 
-  }
-  getUserData() {
-    let endpoint = this.dataHolder.endpoints.user;
-    this.apiCtrl.getMethod(endpoint).subscribe((success:any)=>{
-      console.log(success);
-      this.socketCtrl.sendMessage(success._id);
-    },(err)=>{
-      console.log(err);
-    }) 
   }
 }
