@@ -1,31 +1,78 @@
-# Author
+# Chat Frontend
 
-Rokan Raja
+An Angular 16 single-page chat client that connects to the companion NestJS chat backend.
 
-# ChatApplication
+## Features
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.3.
+- Login and registration pages
+- Home dashboard
+- Real-time message interface
+- User profile page
+- Header and shared application components
+- Socket.IO integration
+- API and application state services
+- Pipes and reusable form controls
 
-## Development server
+## Technology stack
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Angular 16
+- TypeScript
+- RxJS
+- ngx-socket-io
+- ng-select2-component
+- Jasmine and Karma
 
-## Code scaffolding
+## Project structure
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- `src/app/pages/` - login, register, home, message, and profile pages
+- `src/app/components/` - shared application components
+- `src/app/services/` - API, events, socket, state, and form services
+- `src/app/pipes/` - display formatting pipes
+- `src/app/app-routing.module.ts` - application routes
 
-## Build
+## Requirements
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+- Node.js 18 or newer
+- npm
+- Angular CLI
+- The companion chat backend
 
-## Running unit tests
+## Setup
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+1. Open the frontend directory:
 
-## Running end-to-end tests
+   ```bash
+   cd chat-application
+   npm install
+   ```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+2. Configure the backend API and Socket.IO URLs in the existing service files if they differ from their local defaults.
 
-## Further help
+3. Start the development server:
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+   ```bash
+   npm start
+   ```
+
+4. Open `http://localhost:4200`.
+
+## Scripts
+
+```bash
+npm start
+npm run build
+npm test
+npm run watch
+```
+
+## Backend
+
+Start the companion backend from the sibling `chat-backend/` directory.
+
+## Main repository
+
+- [Chat application](https://github.com/Rokan-Raja/chat-application)
+
+## Author
+
+Built by [Rokan Raja](https://github.com/Rokan-Raja).
